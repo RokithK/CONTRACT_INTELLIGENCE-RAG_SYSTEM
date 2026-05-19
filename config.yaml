@@ -1,0 +1,25 @@
+paths:
+  raw_data: "data/contracts"
+  processed_data: "data/processed"
+  vector_store: "data/vector_store"
+  faiss_index: "data/vector_store/index.faiss"
+  metadata_store: "data/vector_store/metadata.json"
+
+chunking:
+  section_based: true
+  chunk_size: 1000
+  chunk_overlap: 200
+
+embeddings:
+  model_name: "all-MiniLM-L6-v2"
+  device: "cpu" # "cuda" if GPU is available
+
+reranking:
+  model_name: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  top_n_initial: 20
+  top_n_reranked: 5
+
+llm:
+  provider: "groq" # "groq" or "ollama"
+  model_name: "llama-3.3-70b-versatile" # Groq models: llama-3.3-70b-versatile, llama-3.1-8b-instant, mixtral-8x7b-32768
+  temperature: 0.1

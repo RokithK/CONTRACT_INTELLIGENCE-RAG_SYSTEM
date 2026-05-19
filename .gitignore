@@ -1,0 +1,4 @@
+.env
+__pycache__/
+data/contracts/
+data/vector_store/
